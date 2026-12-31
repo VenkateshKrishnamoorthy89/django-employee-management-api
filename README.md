@@ -1,6 +1,8 @@
 # Employee Management REST API
 
-A production-oriented Employee Management REST API developed using Python, Django and Django REST Framework.
+[![Django API checks and tests](https://github.com/VenkateshKrishnamoorthy89/django-employee-management-api/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/VenkateshKrishnamoorthy89/django-employee-management-api/actions/workflows/ci.yml)
+
+An enterprise-style portfolio Employee Management REST API developed using Python, Django and Django REST Framework.
 
 This personal portfolio project demonstrates enterprise backend development concepts, including layered architecture, secure authentication, role-based authorization, transactional business operations, API versioning and automated testing.
 
@@ -192,7 +194,7 @@ pip install -r requirements.txt
 
 ### 4. Configure environment variables
 
-Copy `.env.example` to `.env` and replace the placeholder secret key with a locally generated Django secret key.
+Copy `.env.example` to an ignored local `.env` and replace the placeholder secret key with a locally generated Django secret key. Never commit real configuration or database contents.
 
 ### 5. Apply database migrations
 
@@ -279,10 +281,13 @@ coverage html
 - PostgreSQL integration
 - Redis caching
 - Docker containerization
-- CI/CD using GitHub Actions
 - Production deployment
 - Background processing using Celery
 - Application monitoring and observability
+
+## Related project
+
+See the [Django Learning Lab](https://github.com/VenkateshKrishnamoorthy89/django-learning-lab) for standalone exercises in templates, forms, ORM relationships and REST APIs.
 
 ## Project Status
 

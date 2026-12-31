@@ -1,0 +1,21 @@
+name: Django API checks and tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Configure disposable test signing key
+        run: |
+          python -c 'from django.core.management.utils import get_random_secret_key; print("DJANGO_SECRET_KEY="+get_random_secret_key())' >> "$GITHUB_ENV"
+      - run: python -B manage.py check
+      - run: python -B manage.py test employees.tests -v 2
